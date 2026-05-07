@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استبيان المعرفة الضريبية - تكاليف | الدورات التدريبية للمحاسبين الجدد</title>
+    <!-- Bootstrap RTL -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- SheetJS -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+    <!-- html2canvas -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <!-- jsPDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #1e4a3b 0%, #2d6a4e 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .main-header {
+            background: linear-gradient(135deg, #0e3b2c 0%, #1b5e3f 100%);
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+            border-radius: 0 0 50px 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border-bottom: 3px solid #52b788;
+        }
+        
+        .company-badge {
+            background: rgba(82, 183, 136, 0.3);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            display: inline-block;
+            font-weight: 600;
+            border: 1px solid #52b788;
+            color: white;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            margin-bottom: 2rem;
+            background-color: #f8faf8;
+            border: 1px solid #e4f2e4;
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, #1e4a3b 0%, #2d6a4e 100%);
+            color: white;
+            border-radius: 20px 20px 0 0 !important;
+            padding: 1rem 2rem;
+            font-weight: 600;
+            border-bottom: 2px solid #52b788;
+        }
+        
+        .btn-custom {
+            background: #52b788;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-custom:hover {
+            background: #2d6a4e;
+            transform: scale(1.05);
+            color: white;
+        }
+        
+        .btn-excel {
+            background: #1e4a3b;
+            color: white;
+            border: 2px solid #52b788;
+        }
+        
+        .btn-excel:hover {
+            background: #2d6a4e;
+            color: white;
+        }
+        
+        .btn-pdf {
+            background: #4a6b5a;
+            color: white;
+            border: 2px solid #52b788;
+        }
+        
+        .form-label {
+            color: #2d6a4e;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-control, .form-select {
+            border: 2px solid #e4f2e4;
+            border-radius: 10px;
+            padding: 0.75rem;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: #52b788;
+            box-shadow: 0 0 0 0.2rem rgba(82, 183, 136, 0.25);
+        }
+        
+        .section-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #e4f2e4;
+            transition: all 0.3s ease;
+        }
+        
+        .section-card:hover {
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border-color: #52b788;
+        }
+        
+        .section-title {
+            color: #1e4a3b;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 3px solid #52b788;
+            display: inline-block;
+        }
+        
+        .section-title i {
+            color: #52b788;
+            margin-left: 10px;
+        }
+        
+        .info-box {
+            background: #e8f5e9;
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-right: 4px solid #52b788;
+        }
+        
+        .declaration-box {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 1.2rem;
+            border: 1px solid #dee2e6;
+            margin-top: 1.5rem;
+        }
+        
+        .required-field::after {
+            content: "*";
+            color: #dc3545;
+            margin-right: 4px;
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, #0e3b2c 0%, #1b5e3f 100%);
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 3rem;
+            border-radius: 50px 50px 0 0;
+            border-top: 3px solid #52b788;
+        }
+        
+        .footer-links {
+            color: #e4f2e4;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links:hover {
+            color: #52b788;
+        }
+        
+        .contact-item {
+            margin-bottom: 10px;
+            color: #e4f2e4;
+        }
+        
+        .contact-item i {
+            color: #52b788;
+            margin-left: 10px;
+            width: 20px;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(82, 183, 136, 0.2);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 5px;
+            color: #52b788;
+            transition: all 0.3s ease;
+            border: 1px solid #52b788;
+        }
+        
+        .social-icon:hover {
+            background: #52b788;
+            color: #0e3b2c;
+            transform: translateY(-3px);
+        }
+        
+        .nav-tabs-custom {
+            border-bottom: 3px solid #52b788;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #1e4a3b 0%, #2d6a4e 100%);
+            border-radius: 50px;
+            padding: 0.5rem;
+        }
+        
+        .nav-tabs-custom .nav-link {
+            color: white !important;
+            font-weight: 600;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-tabs-custom .nav-link i {
+            color: white;
+        }
+        
+        .nav-tabs-custom .nav-link.active {
+            color: #1e4a3b !important;
+            background: #52b788;
+            border: 2px solid white;
+        }
+        
+        .preview-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            border: 2px solid #52b788;
+            margin-bottom: 1.5rem;
+        }
+        
+        .preview-item {
+            padding: 0.75rem 0;
+            border-bottom: 1px dashed #e4f2e4;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .preview-label {
+            font-weight: 600;
+            color: #1e4a3b;
+            width: 45%;
+        }
+        
+        .preview-value {
+            color: #2d6a4e;
+            width: 55%;
+            text-align: left;
+        }
+        
+        .knowledge-level {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .level-expert {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .level-advanced {
+            background: #cce5ff;
+            color: #004085;
+        }
+        
+        .level-intermediate {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .level-beginner {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .score-badge {
+            display: inline-block;
+            padding: 6px 15px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+        
+        .score-excellent {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .score-good {
+            background: #cce5ff;
+            color: #004085;
+        }
+        
+        .score-average {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .score-beginner {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .question-box {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-right: 4px solid #52b788;
+        }
+        
+        .question-text {
+            font-weight: 600;
+            color: #1e4a3b;
+            margin-bottom: 0.75rem;
+        }
+        
+        #pdf-export-container {
+            position: fixed;
+            top: -99999px;
+            left: -99999px;
+            width: 800px;
+            background: white;
+            z-index: 9999;
+            padding: 30px;
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .pdf-wrapper {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            direction: rtl;
+        }
+        
+        .pdf-cover {
+            background: linear-gradient(135deg, #0e3b2c 0%, #1b5e3f 100%);
+            color: white;
+            padding: 40px 30px;
+            border-radius: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .pdf-section-title {
+            color: #1e4a3b;
+            font-size: 20px;
+            font-weight: 800;
+            margin: 30px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #52b788;
+        }
+        
+        .pdf-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 11px;
+            border: 1px solid #52b788;
+        }
+        
+        .pdf-table th {
+            background: #1e4a3b;
+            color: white;
+            padding: 8px;
+            text-align: center;
+        }
+        
+        .pdf-table td {
+            padding: 6px;
+            border: 1px solid #e4f2e4;
+            text-align: center;
+        }
+        
+        .pdf-footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background: linear-gradient(135deg, #0e3b2c 0%, #1b5e3f 100%);
+            color: white;
+            border-radius: 15px;
+        }
+        
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background: white;
+                padding: 0;
+            }
+            .card, .section-card {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="main-header text-center no-print">
+        <div class="container">
+            <span class="company-badge mb-3">
+                <i class="fas fa-chalkboard-user me-2"></i>تكاليف | حلول أعمال ذكية
+            </span>
+            <h1 class="display-4 fw-bold mt-3" style="color: white;">
+                <i class="fas fa-file-invoice-dollar me-3"></i>
+                استبيان المعرفة الضريبية
+            </h1>
+            <p class="lead" style="color: white;">تقييم مستوى المعرفة بالأنظمة والقوانين الضريبية لتحديد الاحتياجات التدريبية</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Tabs -->
+        <ul class="nav nav-tabs-custom nav-fill" id="myTab" role="tablist">
+            <li class="nav-item">
+                <button class="nav-link active" id="data-entry-tab" data-bs-toggle="tab" data-bs-target="#dataEntry" type="button" role="tab">
+                    <i class="fas fa-edit me-2"></i> استبيان المعرفة
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" id="preview-tab" data-bs-toggle="tab" data-bs-target="#preview" type="button" role="tab">
+                    <i class="fas fa-eye me-2"></i> معاينة التقرير
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content">
+            <!-- Tab 1: Data Entry -->
+            <div class="tab-pane fade show active" id="dataEntry" role="tabpanel">
+                <!-- البيانات الشخصية -->
+                <div class="section-card">
+                    <h3 class="section-title"><i class="fas fa-user-graduate"></i> البيانات الشخصية</h3>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label required-field">الاسم الثلاثي</label>
+                            <input type="text" class="form-control" id="fullName" placeholder="مثال: أحمد محمد علي">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label required-field">البريد الإلكتروني</label>
+                            <input type="email" class="form-control" id="email" placeholder="example@gmail.com">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">رقم الهاتف</label>
+                            <input type="tel" class="form-control" id="phone" placeholder="01234567890">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">المدينة / المنطقة</label>
+                            <input type="text" class="form-control" id="city" placeholder="المدينة أو المنطقة">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- المعلومات المهنية -->
+                <div class="section-card">
+                    <h3 class="section-title"><i class="fas fa-briefcase"></i> المعلومات المهنية</h3>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">الوضع الوظيفي الحالي</label>
+                            <select class="form-select" id="employmentStatus">
+                                <option value="">اختر</option>
+                                <option value="طالب - لم أتخرج بعد">طالب - لم أتخرج بعد</option>
+                                <option value="حديث التخرج - أبحث عن عمل">حديث التخرج - أبحث عن عمل</option>
+                                <option value="محاسب مبتدئ">محاسب مبتدئ</option>
+                                <option value="مساعد محاسب">مساعد محاسب</option>
+                                <option value="محاسب">محاسب</option>
+                                <option value="محاسب ضرائب">محاسب ضرائب</option>
+                                <option value="مستشار ضرائب">مستشار ضرائب</option>
+                                <option value="أخرى">أخرى</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3" id="otherJobDiv" style="display: none;">
+                            <label class="form-label">يرجى تحديد الوضع الوظيفي الآخر</label>
+                            <input type="text" class="form-control" id="otherJobStatus" placeholder="الوضع الوظيفي">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">سنوات الخبرة في المجال الضريبي</label>
+                            <select class="form-select" id="taxExperience">
+                                <option value="">اختر</option>
+                                <option value="لا توجد خبرة">لا توجد خبرة</option>
+                                <option value="أقل من سنة">أقل من سنة</option>
+                                <option value="1 - 3 سنوات">1 - 3 سنوات</option>
+                                <option value="3 - 5 سنوات">3 - 5 سنوات</option>
+                                <option value="أكثر من 5 سنوات">أكثر من 5 سنوات</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">هل سبق لك تقديم إقرارات ضريبية؟</label>
+                            <select class="form-select" id="previousTaxReturns">
+                                <option value="">اختر</option>
+                                <option value="لا">لا</option>
+                                <option value="نعم - ضريبة الدخل">نعم - ضريبة الدخل</option>
+                                <option value="نعم - ضريبة القيمة المضافة">نعم - ضريبة القيمة المضافة</option>
+                                <option value="نعم - كلا النوعين">نعم - كلا النوعين</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- المحور الأول: المفاهيم الضريبية الأساسية -->
+                <div class="section-card">
+                    <h3 class="section-title"><i class="fas fa-gavel"></i> المحور الأول: المفاهيم الضريبية الأساسية</h3>
+                    <div class="info-box mb-3">
+                        <i class="fas fa-info-circle text-success me-2"></i>
+                        <strong>تعليمات:</strong> يرجى تقييم مدى معرفتك بكل مفهوم من خلال اختيار المستوى المناسب.
+                    </div>
+                    
+                    <div class="question-box">
+                        <div class="question-text">1. مفهوم الضريبة وأهدافها الاقتصادية والاجتماعية</div>
+                        <select class="form-select" id="q1_taxConcept">
+                            <option value="">اختر المستوى</option>
+                            <option value="لا أعرف">لا أعرف</option>
+                            <option value="مبتدئ - لدي فكرة بسيطة">مبتدئ - لدي فكرة بسيطة</option>
+                            <option value="متوسط - أفهم المفهوم جيداً">متوسط - أفهم المفهوم جيداً</option>
+                            <option value="متقدم - أستطيع شرحه وتحليله">متقدم - أستطيع شرحه وتحليله</option>
+                        </select>
+                    </div>
+                    
+                    <div class="question-box">
+                        <div class="question-text">2. الفرق بين الضريبة المباشرة والضريبة غير المباشرة</div>
+                        <select class="form-select" id="q2_directIndirect">
+                            <option value="">اختر المستوى</option>
+                            <option value="لا أعرف">لا أعرف</option>
+                            <option value="مبتدئ - أعرف الفرق النظري">مبتدئ - أعرف الفرق النظري</option>
+                            <option value="متوسط - أستطيع التمييز بينهما">متوسط - أستطيع التمييز بينهما</option>
+                            <option value="متقدم - أستطيع شرح الأمثلة والتطبيقات">متقدم - أستطيع شرح الأمثلة والتطبيقات</option>
+                        </select>
+                    </div>
+                    
+                    <div class="question-box">
+                        <div class="question-text">3. الهيكل التنظيمي لمصلحة الضرائب المصرية</div>
+                        <select class="form-select" id="q3_taxAuthority">
+                            <option value="">اختر المستوى</option>
+                            <option value="لا أعرف">لا أعرف</option>
+                            <option value="مبتدئ - سمعت عن المصلحة">مبتدئ - سمعت عن المصلحة</option>
+                            <option value="متوسط - أعرف الإدارات المختلفة">متوسط - أعرف الإدارات المختلفة</option>
+                            <option value="متقدم - أعرف الإجراءات والاختصاصات">متقدم - أعرف الإجراءات والاختصاصات</option>
+                        </select>
+                    </div>
+                    
+                    <div class="question-box">
+                        <div class="question-text">4. الإجراءات الضريبية (التسجيل - المأمورية - الوعاء الضريبي)</div>
+                        <select class="form-select" id="q4_taxProcedures">
+                            <option value="">اختر المستوى</option>
+                            <option value="لا أعرف">لا أعرف</option>
+                            <option value="مبتدئ - أعرف بعض الإجراءات">مبتدئ - أعرف بعض الإجراءات</option>
+                            <option value="متوسط - أعرف الإجراءات الأساسية">متوسط - أعرف الإجراءات الأساسية</option>
+                            <option value="متقدم - أستطيع تنفيذها عملياً">متقدم - أستطيع تنفيذها عملياً</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- المحور الثاني: ضريبة الدخل -->
+                <div class="section-card">
+                    <h3 class="section-title"><i class="fas fa-chart-line"></i> المحور الثاني: ضريبة الدخل</h3>
+                    
+                    <div class="question-box">
+                        <div class="question-text">5. أنواع الممولين (أشخاص طبيعية - أشخاص اعتبارية)</div>
+                        <select class="form-select" id="q5_taxpayers">
+                            <option value="">اختر المستوى</option>
+                            <option value="لا أعرف">لا أعرف</option>
+                            <option value="مبتدئ - أعرف الفرق الأساسي">مبتدئ - أعرف الفرق الأساسي</option>
+                            <option value="متوسط - أعرف التزامات كل نوع">متوسط - أعرف التزامات كل نوع</option>
+                            <option value="متقدم - أستطيع تطبيق المعالجة الضريبية">متقدم - أستطيع تطبيق المعالجة الضريبية</option>
+                        </select>
+                    </div>
+                    
+                    <div class="question-box">
+                        <div class="question-text">6. شرائح ضريبة الدخل للأشخاص الطبيعيين</div>
+                        <select class="form-select" id="q6_incomeBrackets">
+                            <option value="">اختر المستوى</option>
+                            <option value="لا أعرف">لا أعرف</option>
+                            <option value="مبتدئ - أعرف وجود شرائح">مبتدئ - أعرف وجود شرائح</option>
+                            <option value="متوسط - أعرف الشرائح والنسب">متوسط - أعرف الشرائح والنسب</option>
+                            <option value="متقدم - أستطيع حساب الضريبة بدقة">متقدم - أستطيع حساب الضريبة بدقة</option>
+                        </select>
+                    </div>
+                    
+                    <div class="question-box">
+                        <div class="question-text">7. الوعاء الضريبي للشركات (الأرباح التجارية والصناعية)</div>
+                        <select class="form-select" id="q7_corporateBase">
+                            <option value="">اختر المستوى</option>
+                            <option value="لا أعرف">لا أعرف</option>
+                            <option value="مبتدئ - أعرف المفهوم العام">مبتدئ - أعرف المفهوم العام</option>
+                            <option value="متوسط - أعرف عناصر الوعاء">متوسط - أعرف عناصر الوعاء</option>
+                            <option value="متقدم - أستطيع تحديد الوعاء الضريبي">متقدم - أستطيع تحديد الوعاء الضريبي</option>
+                        </select>
+                    </div>
+                    
+                    <div class="question-box">
+                        <div class="question-text">8. الإعفاءات الضريبية والخصومات المسموح بها</div>
+                        <select class="form-select" id="q8_exemptions">
+                            <option value="">اختر المستوى</option>
+                            <option value="لا أعرف">لا أعرف</option>
+                            <option value="مبتدئ - أعرف بعض الإعفاءات">مبتدئ - أعرف بعض الإعفاءات</option>
+                            <option value="متوسط - أعرف الإعفاءات الأساسية">متوسط - أعرف الإعفاءات الأساسية</option>
+                            <option value="متقدم - أستطيع تطبيق الإعفاءات">متقدم - أستطيع تطبيق الإعفاءات</option>
+                        </select>
+                    </div>
+                    
+                    <div class="question-box">
+                        <div class="question-text">9. ضريبة المرتبات والأجور</div>
+                        <select class="form-select" id="q9_salaryTax">
+                            <option value="">اختر المستوى</option>
+                            <option value="لا أعرف">لا أعرف</option>
+                            <option value="مبتدئ - أعرف أنها تطبق على المرتبات">مبتدئ - أعرف أنها تطبق على المرتبات</option>
+                            <option value="متوسط - أعرف طريقة حسابها">متوسط - أعرف طريقة حسابها</option>
+                            <option value="متقدم - أستطيع إعداد كشوف المرتبات ضريبياً">متقدم - أستطيع إعداد كشوف المرتبات ضريبياً</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- المحور الثالث: ضريبة القيمة المضافة -->
+                <div class="section-card">
+                    <h3 class="section-title"><i class="fas fa-percent"></i> المحور الثالث: ضريبة القيمة المضافة (VAT)</h3>
+                    
+                    <div class="question-box">
+                        <div class="question-text">10. مفهوم ضريبة القيمة المضافة وآلية عملها</div>
+                        <select class="form-select" id="q10_vatConcept">
+                            <option value="">اختر المستوى</option>
+                            <option value="لا أعرف">لا أعرف</option>
+                            <option value="مبتدئ - أعرف المفهوم العام">مبتدئ - أعرف المفهوم العام</option>
+                            <option value="متوسط - أفهم آلية الائتمان الضريبي">متوسط - أفهم آلية الائتمان الضريبي</option>
+                            <option value="متقدم - أستطيع شرح آلية العمل بالتفصيل">متقدم - أستطيع شرح آلية العمل بالتفصيل</option>
+                        </select>
+                    </div>
+                    
+                    <div class="question-box">
+                        <div class="question-text">11. السلع والخدمات الخاضعة والمعفاة من ضريبة القيمة المضافة</div>
+                        <select class="form-select" id="q11_vatGoods">
+                            <option value="">اختر المستوى</option>
+                            <option value="لا أعرف">لا أعرف</option>
+                            <option value="مبتدئ - أعرف بعض السلع">مبتدئ - أعرف بعض السلع</option>
+                            <option value="متوسط - أعرف التصنيفات الرئيسية">متوسط - أعرف التصنيفات الرئيسية</option>
+                            <option value="متقدم - أستطيع تصنيف السلع بدقة">متقدم - أستطيع تصنيف السلع بدقة</option>
+                        </select>
+                    </div>
+                    
+                    <div class="question-box">
+                        <div class="question-text">12. حساب ضريبة القيمة المضافة (الضريبة على المبيعات - الضريبة على المشتريات)</div>
+                        <select class="form-select" id="q12_vatCalculation">
+                            <option value="">اختر المستوى</option>
+                            <option value="لا أعرف">لا أعرف</option>
+                            <option value="مبتدئ - أعرف المعادلة الأساسية">مبتدئ - أعرف المعادلة الأساسية</option>
+                            <option value="متوسط - أستطيع حسابها بشكل صحيح">متوسط - أستطيع حسابها بشكل صحيح</option>
+                            <option value="متقدم - أستطيع معالجة الحالات الخاصة">متقدم - أستطيع معالجة الحالات الخاصة</option>
+                        </select>
+                    </div>
+                    
+                    <div class="question-box">
+                        <div class="question-text">13. الالتزامات التسجيلية لضريبة القيمة المضافة (السجل الضريبي)</div>
+                        <select class="form-select" id="q13_vatRegistration">
+                            <option value="">اختر المستوى</option>
+                            <option value="لا أعرف">لا أعرف</option>
+                            <option value="مبتدئ - أعرف وجود تسجيل">مبتدئ - أعرف وجود تسجيل</option>
+                            <option value="متوسط - أعرف شروط التسجيل">متوسط - أعرف شروط التسجيل</option>
+                            <option value="متقدم - أستطيع إجراء التسجيل">متقدم - أستطيع إجراء التسجيل</option>
+                        </select>
+                    </div>
+                    
+                    <div class="question-box">
+                        <div class="question-text">14. الإقرارات الشهرية لضريبة القيمة المضافة</div>
+                        <select class="form-select" id="q14_vatReturns">
+                            <option value="">اختر المستوى</option>
+                            <option value="لا أعرف">لا أعرف</option>
+                            <option value="مبتدئ - أعرف أنها تقدم شهرياً">مبتدئ - أعرف أنها تقدم شهرياً</option>
+                            <option value="متوسط - أعرف محتويات الإقرار">متوسط - أعرف محتويات الإقرار</option>
+                            <option value="متقدم - أستطيع إعداد وتقديم الإقرارات">متقدم - أستطيع إعداد وتقديم الإقرارات</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- المحور الرابع: الفاتورة الإلكترونية -->
+                <div class="section-card">
+                    <h3 class="section-title"><i class="fas fa-receipt"></i> المحور الرابع: الفاتورة الإلكترونية</h3>
+                    
+                    <div class="question-box">
+                        <div class="question-text">15. مفهوم الفاتورة الإلكترونية وأهدافها</div>
+                        <select class="form-select" id="q15_einvoiceConcept">
+                            <option value="">اختر المستوى</option>
+                            <option value="لا أعرف">لا أعرف</option>
+                            <option value="مبتدئ - سمعت عنها فقط">مبتدئ - سمعت عنها فقط</option>
+                            <option value="متوسط - أعرف أهدافها ومتطلباتها">متوسط - أعرف أهدافها ومتطلباتها</option>
+                            <option value="متقدم - أستطيع تطبيقها في العمل">متقدم - أستطيع تطبيقها في العمل</option>
+                        </select>
+                    </div>
+                    
+                    <div class="question-box">
+                        <div class="question-text">16. مراحل تطبيق الفاتورة الإلكترونية في مصر</div>
+                        <select class="form-select" id="q16_einvoicePhases">
+                            <option value="">اختر المستوى</option>
+                            <option value="لا أعرف">لا أعرف</option>
+                            <option value="مبتدئ - أعرف أنها مطبقة">مبتدئ - أعرف أنها مطبقة</option>
+                            <option value="متوسط - أعرف المراحل والشرائح">متوسط - أعرف المراحل والشرائح</option>
+                            <option value="متقدم - أعرف التفاصيل الكاملة">متقدم - أعرف التفاصيل الكاملة</option>
+                        </select>
+                    </div>
+                    
+                    <div class="question-box">
+                        <div class="question-text">17. متطلبات الفاتورة الإلكترونية (البيانات الإلزامية)</div>
+                        <select class="form-select" id="q17_einvoiceRequirements">
+                            <option value="">اختر المستوى</option>
+                            <option value="لا أعرف">لا أعرف</option>
+                            <option value="مبتدئ - أعرف بعض المتطلبات">مبتدئ - أعرف بعض المتطلبات</option>
+                            <option value="متوسط - أعرف معظم المتطلبات">متوسط - أعرف معظم المتطلبات</option>
+                            <option value="متقدم - أستطيع إصدار فواتير إلكترونية">متقدم - أستطيع إصدار فواتير إلكترونية</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- المحور الخامس: الإجراءات والفحص الضريبي -->
+                <div class="section-card">
+                    <h3 class="section-title"><i class="fas fa-search"></i> المحور الخامس: الإجراءات والفحص الضريبي</h3>
+                    
+                    <div class="question-box">
+                        <div class="question-text">18. إجراءات الفحص الضريبي وأنواعه</div>
+                        <select class="form-select" id="q18_taxAudit">
+                            <option value="">اختر المستوى</option>
+                            <option value="لا أعرف">لا أعرف</option>
+                            <option value="مبتدئ - أعرف وجود فحص ضريبي">مبتدئ - أعرف وجود فحص ضريبي</option>
+                            <option value="متوسط - أعرف أنواع الفحص">متوسط - أعرف أنواع الفحص</option>
+                            <option value="متقدم - أستطيع التعامل مع الفحص">متقدم - أستطيع التعامل مع الفحص</option>
+                        </select>
+                    </div>
+                    
+                    <div class="question-box">
+                        <div class="question-text">19. الطعن الضريبي واللجان الضريبية</div>
+                        <select class="form-select" id="q19_taxAppeal">
+                            <option value="">اختر المستوى</option>
+                            <option value="لا أعرف">لا أعرف</option>
+                            <option value="مبتدئ - سمعت عن الطعن">مبتدئ - سمعت عن الطعن</option>
+                            <option value="متوسط - أعرف إجراءات الطعن">متوسط - أعرف إجراءات الطعن</option>
+                            <option value="متقدم - أستطيع إعداد مذكرات الطعن">متقدم - أستطيع إعداد مذكرات الطعن</option>
+                        </select>
+                    </div>
+                    
+                    <div class="question-box">
+                        <div class="question-text">20. العقوبات الضريبية والغرامات</div>
+                        <select class="form-select" id="q20_taxPenalties">
+                            <option value="">اختر المستوى</option>
+                            <option value="لا أعرف">لا أعرف</option>
+                            <option value="مبتدئ - أعرف وجود عقوبات">مبتدئ - أعرف وجود عقوبات</option>
+                            <option value="متوسط - أعرف أنواع العقوبات">متوسط - أعرف أنواع العقوبات</option>
+                            <option value="متقدم - أستطيع حساب الغرامات">متقدم - أستطيع حساب الغرامات</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- معلومات إضافية -->
+                <div class="section-card">
+                    <h3 class="section-title"><i class="fas fa-comments"></i> معلومات إضافية</h3>
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label">ما هي المجالات الضريبية التي تشعر أنك بحاجة لتطويرها؟</label>
+                            <textarea class="form-control" id="developmentNeeds" rows="2" placeholder="اذكر المجالات الضريبية التي ترغب في تحسين معرفتك فيها"></textarea>
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label">ما هي التحديات التي تواجهها في العمل الضريبي؟</label>
+                            <textarea class="form-control" id="taxChallenges" rows="2" placeholder="اذكر التحديات أو الصعوبات التي تواجهها"></textarea>
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label">أي ملاحظات إضافية تود إضافتها؟</label>
+                            <textarea class="form-control" id="additionalNotes" rows="2" placeholder="ملاحظات أو استفسارات إضافية"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الإقرار -->
+                <div class="declaration-box">
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="declarationCheck">
+                                <label class="form-check-label" for="declarationCheck">
+                                    أقر بأن جميع الإجابات المقدمة في هذا الاستبيان تعبر عن مستواي الحقيقي في المعرفة الضريبية، وأوافق على استخدامها لغرض تقييم مستواي وتحديد الاحتياجات التدريبية المناسبة.
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">اسم المتدرب</label>
+                            <input type="text" class="form-control" id="declarantName" placeholder="الاسم الكامل">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">التاريخ</label>
+                            <input type="date" class="form-control" id="declarationDate" value="2026-03-26">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4 mb-4">
+                    <button class="btn btn-custom btn-lg" onclick="refreshPreview()"><i class="fas fa-sync-alt me-2"></i> تحديث المعاينة</button>
+                    <button class="btn btn-custom btn-lg mx-2" onclick="resetForm()"><i class="fas fa-undo me-2"></i> إعادة تعيين</button>
+                </div>
+            </div>
+
+            <!-- Tab 2: Preview -->
+            <div class="tab-pane fade" id="preview" role="tabpanel">
+                <div class="card">
+                    <div class="card-header"><i class="fas fa-file-alt me-2"></i> معاينة تقرير المعرفة الضريبية</div>
+                    <div class="card-body" id="previewContent"></div>
+                </div>
+                <div class="text-center mb-4 no-print">
+                    <button class="btn btn-excel btn-lg mx-2" onclick="exportToExcel()"><i class="fas fa-file-excel me-2"></i> تصدير (Excel)</button>
+                    <button class="btn btn-pdf btn-lg mx-2" onclick="exportToPDF(event)"><i class="fas fa-file-pdf me-2"></i> تصدير التقرير (PDF)</button>
+                    <button class="btn btn-custom btn-lg mx-2" onclick="window.print()"><i class="fas fa-print me-2"></i> طباعة</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer no-print">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5 style="color: #52b788;">تكاليف - حلول أعمال ذكية</h5>
+                    <p style="color: #e4f2e4;">نقدم حلولاً متكاملة لتطوير المهارات المهنية للمحاسبين.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 style="color: #52b788;"><i class="fas fa-address-card me-2"></i>معلومات الاتصال</h5>
+                    <div class="contact-item"><i class="fas fa-map-marker-alt"></i> القاهرة</div>
+                    <div class="contact-item"><i class="fas fa-phone-alt"></i><a href="tel:+201044391177" class="footer-links">+20 104 439 1177</a></div>
+                    <div class="contact-item"><i class="fas fa-envelope"></i><a href="mailto:info@takalief.com" class="footer-links">info@takalief.com</a></div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 style="color: #52b788;"><i class="fas fa-share-alt me-2"></i>تابعنا على</h5>
+                    <div class="text-center">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <div class="row mt-3">
+                <div class="col-md-12 text-center">
+                    <p class="mb-0" style="color: #e4f2e4;"><i class="fas fa-copyright me-2" style="color: #52b788;"></i>2026 تكاليف - جميع الحقوق محفوظة</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="pdf-export-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // ============================================
+        // استبيان المعرفة الضريبية - تكاليف
+        // ============================================
+        
+        // عناصر التحكم في الحقول الديناميكية
+        document.getElementById('employmentStatus').addEventListener('change', function() {
+            document.getElementById('otherJobDiv').style.display = this.value === 'أخرى' ? 'block' : 'none';
+        });
+        
+        // قائمة الأسئلة
+        const questions = [
+            { id: 'q1_taxConcept', text: 'مفهوم الضريبة وأهدافها الاقتصادية والاجتماعية', category: 'المفاهيم الأساسية' },
+            { id: 'q2_directIndirect', text: 'الفرق بين الضريبة المباشرة والضريبة غير المباشرة', category: 'المفاهيم الأساسية' },
+            { id: 'q3_taxAuthority', text: 'الهيكل التنظيمي لمصلحة الضرائب المصرية', category: 'المفاهيم الأساسية' },
+            { id: 'q4_taxProcedures', text: 'الإجراءات الضريبية (التسجيل - المأمورية - الوعاء الضريبي)', category: 'المفاهيم الأساسية' },
+            { id: 'q5_taxpayers', text: 'أنواع الممولين (أشخاص طبيعية - أشخاص اعتبارية)', category: 'ضريبة الدخل' },
+            { id: 'q6_incomeBrackets', text: 'شرائح ضريبة الدخل للأشخاص الطبيعيين', category: 'ضريبة الدخل' },
+            { id: 'q7_corporateBase', text: 'الوعاء الضريبي للشركات (الأرباح التجارية والصناعية)', category: 'ضريبة الدخل' },
+            { id: 'q8_exemptions', text: 'الإعفاءات الضريبية والخصومات المسموح بها', category: 'ضريبة الدخل' },
+            { id: 'q9_salaryTax', text: 'ضريبة المرتبات والأجور', category: 'ضريبة الدخل' },
+            { id: 'q10_vatConcept', text: 'مفهوم ضريبة القيمة المضافة وآلية عملها', category: 'ضريبة القيمة المضافة' },
+            { id: 'q11_vatGoods', text: 'السلع والخدمات الخاضعة والمعفاة من ضريبة القيمة المضافة', category: 'ضريبة القيمة المضافة' },
+            { id: 'q12_vatCalculation', text: 'حساب ضريبة القيمة المضافة', category: 'ضريبة القيمة المضافة' },
+            { id: 'q13_vatRegistration', text: 'الالتزامات التسجيلية لضريبة القيمة المضافة', category: 'ضريبة القيمة المضافة' },
+            { id: 'q14_vatReturns', text: 'الإقرارات الشهرية لضريبة القيمة المضافة', category: 'ضريبة القيمة المضافة' },
+            { id: 'q15_einvoiceConcept', text: 'مفهوم الفاتورة الإلكترونية وأهدافها', category: 'الفاتورة الإلكترونية' },
+            { id: 'q16_einvoicePhases', text: 'مراحل تطبيق الفاتورة الإلكترونية في مصر', category: 'الفاتورة الإلكترونية' },
+            { id: 'q17_einvoiceRequirements', text: 'متطلبات الفاتورة الإلكترونية (البيانات الإلزامية)', category: 'الفاتورة الإلكترونية' },
+            { id: 'q18_taxAudit', text: 'إجراءات الفحص الضريبي وأنواعه', category: 'الإجراءات والفحص الضريبي' },
+            { id: 'q19_taxAppeal', text: 'الطعن الضريبي واللجان الضريبية', category: 'الإجراءات والفحص الضريبي' },
+            { id: 'q20_taxPenalties', text: 'العقوبات الضريبية والغرامات', category: 'الإجراءات والفحص الضريبي' }
+        ];
+        
+        // دوال مساعدة
+        function getFieldValue(id, defaultValue = '—') {
+            var element = document.getElementById(id);
+            return element && element.value.trim() !== '' ? element.value.trim() : defaultValue;
+        }
+        
+        function getAnswerValue(questionId) {
+            return getFieldValue(questionId, '');
+        }
+        
+        function getKnowledgeLevelClass(value) {
+            if (value.includes('متقدم')) return 'level-advanced';
+            if (value.includes('متوسط')) return 'level-intermediate';
+            if (value.includes('مبتدئ')) return 'level-beginner';
+            if (value.includes('لا أعرف')) return 'level-beginner';
+            return '';
+        }
+        
+        function calculateScore() {
+            let totalPoints = 0;
+            let answeredCount = 0;
+            const levelPoints = {
+                'لا أعرف': 0,
+                'مبتدئ - لدي فكرة بسيطة': 1,
+                'مبتدئ - أعرف الفرق النظري': 1,
+                'مبتدئ - سمعت عن المصلحة': 1,
+                'مبتدئ - أعرف بعض الإجراءات': 1,
+                'مبتدئ - أعرف الفرق الأساسي': 1,
+                'مبتدئ - أعرف وجود شرائح': 1,
+                'مبتدئ - أعرف المفهوم العام': 1,
+                'مبتدئ - أعرف بعض السلع': 1,
+                'مبتدئ - أعرف المعادلة الأساسية': 1,
+                'مبتدئ - أعرف وجود تسجيل': 1,
+                'مبتدئ - أعرف أنها تقدم شهرياً': 1,
+                'مبتدئ - سمعت عنها فقط': 1,
+                'مبتدئ - أعرف أنها مطبقة': 1,
+                'مبتدئ - أعرف بعض المتطلبات': 1,
+                'مبتدئ - أعرف وجود فحص ضريبي': 1,
+                'مبتدئ - سمعت عن الطعن': 1,
+                'مبتدئ - أعرف وجود عقوبات': 1,
+                'متوسط - أفهم المفهوم جيداً': 2,
+                'متوسط - أستطيع التمييز بينهما': 2,
+                'متوسط - أعرف الإدارات المختلفة': 2,
+                'متوسط - أعرف الإجراءات الأساسية': 2,
+                'متوسط - أعرف التزامات كل نوع': 2,
+                'متوسط - أعرف الشرائح والنسب': 2,
+                'متوسط - أعرف عناصر الوعاء': 2,
+                'متوسط - أعرف الإعفاءات الأساسية': 2,
+                'متوسط - أعرف طريقة حسابها': 2,
+                'متوسط - أفهم آلية الائتمان الضريبي': 2,
+                'متوسط - أعرف التصنيفات الرئيسية': 2,
+                'متوسط - أستطيع حسابها بشكل صحيح': 2,
+                'متوسط - أعرف شروط التسجيل': 2,
+                'متوسط - أعرف محتويات الإقرار': 2,
+                'متوسط - أعرف أهدافها ومتطلباتها': 2,
+                'متوسط - أعرف المراحل والشرائح': 2,
+                'متوسط - أعرف معظم المتطلبات': 2,
+                'متوسط - أعرف أنواع الفحص': 2,
+                'متوسط - أعرف إجراءات الطعن': 2,
+                'متوسط - أعرف أنواع العقوبات': 2,
+                'متقدم - أستطيع شرحه وتحليله': 3,
+                'متقدم - أستطيع شرح الأمثلة والتطبيقات': 3,
+                'متقدم - أعرف الإجراءات والاختصاصات': 3,
+                'متقدم - أستطيع تنفيذها عملياً': 3,
+                'متقدم - أستطيع تطبيق المعالجة الضريبية': 3,
+                'متقدم - أستطيع حساب الضريبة بدقة': 3,
+                'متقدم - أستطيع تحديد الوعاء الضريبي': 3,
+                'متقدم - أستطيع تطبيق الإعفاءات': 3,
+                'متقدم - أستطيع إعداد كشوف المرتبات ضريبياً': 3,
+                'متقدم - أستطيع شرح آلية العمل بالتفصيل': 3,
+                'متقدم - أستطيع تصنيف السلع بدقة': 3,
+                'متقدم - أستطيع معالجة الحالات الخاصة': 3,
+                'متقدم - أستطيع إجراء التسجيل': 3,
+                'متقدم - أستطيع إعداد وتقديم الإقرارات': 3,
+                'متقدم - أستطيع تطبيقها في العمل': 3,
+                'متقدم - أعرف التفاصيل الكاملة': 3,
+                'متقدم - أستطيع إصدار فواتير إلكترونية': 3,
+                'متقدم - أستطيع التعامل مع الفحص': 3,
+                'متقدم - أستطيع إعداد مذكرات الطعن': 3,
+                'متقدم - أستطيع حساب الغرامات': 3
+            };
+            
+            questions.forEach(q => {
+                var answer = getAnswerValue(q.id);
+                if (answer && answer !== '') {
+                    answeredCount++;
+                    totalPoints += levelPoints[answer] || 0;
+                }
+            });
+            
+            var maxPoints = questions.length * 3;
+            var percentage = maxPoints > 0 ? (totalPoints / maxPoints) * 100 : 0;
+            
+            let level = '';
+            let levelClass = '';
+            if (percentage >= 80) {
+                level = 'متقدم - معرفة ضريبية ممتازة';
+                levelClass = 'score-excellent';
+            } else if (percentage >= 60) {
+                level = 'متوسط - معرفة ضريبية جيدة';
+                levelClass = 'score-good';
+            } else if (percentage >= 35) {
+                level = 'مبتدئ متقدم - معرفة ضريبية أساسية';
+                levelClass = 'score-average';
+            } else {
+                level = 'مبتدئ - يحتاج إلى تأسيس ضريبي';
+                levelClass = 'score-beginner';
+            }
+            
+            return { totalPoints, answeredCount, percentage, level, levelClass };
+        }
+        
+        // تحديث المعاينة
+        function refreshPreview() {
+            var score = calculateScore();
+            var answersHtml = '';
+            
+            questions.forEach(q => {
+                var answer = getAnswerValue(q.id);
+                answersHtml += `
+                    <div class="preview-item">
+                        <span class="preview-label">${q.text}</span>
+                        <span class="preview-value"><span class="knowledge-level ${getKnowledgeLevelClass(answer)}">${answer !== '—' ? answer : 'لم يجب'}</span></span>
+                    </div>
+                `;
+            });
+            
+            var previewHtml = `
+                <div class="preview-card">
+                    <h4 style="color: #1e4a3b;"><i class="fas fa-user-graduate me-2"></i>البيانات الشخصية</h4>
+                    <div class="preview-item"><span class="preview-label">الاسم الثلاثي</span><span class="preview-value">${getFieldValue('fullName')}</span></div>
+                    <div class="preview-item"><span class="preview-label">البريد الإلكتروني</span><span class="preview-value">${getFieldValue('email')}</span></div>
+                    <div class="preview-item"><span class="preview-label">رقم الهاتف</span><span class="preview-value">${getFieldValue('phone')}</span></div>
+                    <div class="preview-item"><span class="preview-label">المدينة / المنطقة</span><span class="preview-value">${getFieldValue('city')}</span></div>
+                </div>
+                
+                <div class="preview-card">
+                    <h4 style="color: #1e4a3b;"><i class="fas fa-briefcase me-2"></i>المعلومات المهنية</h4>
+                    <div class="preview-item"><span class="preview-label">الوضع الوظيفي</span><span class="preview-value">${getFieldValue('employmentStatus')}${getFieldValue('otherJobStatus') ? ' (' + getFieldValue('otherJobStatus') + ')' : ''}</span></div>
+                    <div class="preview-item"><span class="preview-label">سنوات الخبرة الضريبية</span><span class="preview-value">${getFieldValue('taxExperience')}</span></div>
+                    <div class="preview-item"><span class="preview-label">خبرة في تقديم الإقرارات</span><span class="preview-value">${getFieldValue('previousTaxReturns')}</span></div>
+                </div>
+                
+                <div class="preview-card">
+                    <h4 style="color: #1e4a3b;"><i class="fas fa-chart-line me-2"></i>نتيجة تقييم المعرفة الضريبية</h4>
+                    <div class="preview-item"><span class="preview-label">عدد الأسئلة المجاب عنها</span><span class="preview-value">${score.answeredCount} / 20</span></div>
+                    <div class="preview-item"><span class="preview-label">مجموع النقاط</span><span class="preview-value">${score.totalPoints} / 60</span></div>
+                    <div class="preview-item"><span class="preview-label">نسبة الإنجاز</span><span class="preview-value">${score.percentage.toFixed(1)}%</span></div>
+                    <div class="preview-item"><span class="preview-label">المستوى التقديري</span><span class="preview-value"><span class="score-badge ${score.levelClass}">${score.level}</span></span></div>
+                </div>
+                
+                <div class="preview-card">
+                    <h4 style="color: #1e4a3b;"><i class="fas fa-question-circle me-2"></i>تفاصيل الإجابات</h4>
+                    ${answersHtml}
+                </div>
+                
+                <div class="preview-card">
+                    <h4 style="color: #1e4a3b;"><i class="fas fa-comments me-2"></i>معلومات إضافية</h4>
+                    <div class="preview-item"><span class="preview-label">مجالات تحتاج للتطوير</span><span class="preview-value">${getFieldValue('developmentNeeds')}</span></div>
+                    <div class="preview-item"><span class="preview-label">التحديات في العمل الضريبي</span><span class="preview-value">${getFieldValue('taxChallenges')}</span></div>
+                    <div class="preview-item"><span class="preview-label">ملاحظات إضافية</span><span class="preview-value">${getFieldValue('additionalNotes')}</span></div>
+                </div>
+                
+                <div class="preview-card">
+                    <h4 style="color: #1e4a3b;"><i class="fas fa-signature me-2"></i>الإقرار والتوقيع</h4>
+                    <div class="preview-item"><span class="preview-label">اسم المتدرب</span><span class="preview-value">${getFieldValue('declarantName')}</span></div>
+                    <div class="preview-item"><span class="preview-label">التاريخ</span><span class="preview-value">${getFieldValue('declarationDate')}</span></div>
+                    <div class="preview-item"><span class="preview-label">حالة الإقرار</span><span class="preview-value">${document.getElementById('declarationCheck').checked ? '✓ تم الإقرار' : 'لم يتم الإقرار'}</span></div>
+                </div>
+                
+                <div class="preview-card text-center">
+                    <hr>
+                    <p style="color: #1e4a3b; font-weight: 600;"><i class="fas fa-check-circle me-2"></i>تم تعبئة استبيان المعرفة الضريبية بنجاح</p>
+                    <p class="text-muted small">تاريخ الإصدار: ${new Date().toLocaleDateString('ar-EG')}</p>
+                </div>
+            `;
+            document.getElementById('previewContent').innerHTML = previewHtml;
+        }
+        
+        function resetForm() {
+            if (confirm('هل أنت متأكد من إعادة تعيين جميع البيانات؟')) location.reload();
+        }
+        
+        function getAnswerText(value) {
+            return value !== '—' ? value : 'لم يجب';
+        }
+        
+        function exportToExcel() {
+            var traineeName = getFieldValue('fullName', 'متدرب');
+            var score = calculateScore();
+            
+            var excelData = [
+                ['استبيان المعرفة الضريبية - تكاليف'],
+                ['تاريخ التقرير', new Date().toLocaleDateString('ar-EG')],
+                ['اسم المتدرب', traineeName],
+                [],
+                ['1. البيانات الشخصية'],
+                ['الاسم الثلاثي', getFieldValue('fullName')],
+                ['البريد الإلكتروني', getFieldValue('email')],
+                ['رقم الهاتف', getFieldValue('phone')],
+                ['المدينة / المنطقة', getFieldValue('city')],
+                [],
+                ['2. المعلومات المهنية'],
+                ['الوضع الوظيفي', getFieldValue('employmentStatus') + (getFieldValue('otherJobStatus') ? ' (' + getFieldValue('otherJobStatus') + ')' : '')],
+                ['سنوات الخبرة الضريبية', getFieldValue('taxExperience')],
+                ['خبرة في تقديم الإقرارات', getFieldValue('previousTaxReturns')],
+                [],
+                ['3. نتيجة التقييم'],
+                ['عدد الأسئلة المجاب عنها', `${score.answeredCount} / 20`],
+                ['مجموع النقاط', `${score.totalPoints} / 60`],
+                ['نسبة الإنجاز', `${score.percentage.toFixed(1)}%`],
+                ['المستوى التقديري', score.level],
+                [],
+                ['4. تفاصيل الإجابات'],
+                ...questions.map(q => [q.text, getAnswerText(getAnswerValue(q.id))]),
+                [],
+                ['5. معلومات إضافية'],
+                ['مجالات تحتاج للتطوير', getFieldValue('developmentNeeds')],
+                ['التحديات في العمل الضريبي', getFieldValue('taxChallenges')],
+                ['ملاحظات إضافية', getFieldValue('additionalNotes')],
+                [],
+                ['6. الإقرار'],
+                ['اسم المتدرب', getFieldValue('declarantName')],
+                ['التاريخ', getFieldValue('declarationDate')],
+                ['حالة الإقرار', document.getElementById('declarationCheck').checked ? 'تم الإقرار' : 'لم يتم الإقرار']
+            ];
+            
+            var wb = XLSX.utils.book_new();
+            var ws = XLSX.utils.aoa_to_sheet(excelData);
+            XLSX.utils.book_append_sheet(wb, ws, 'المعرفة الضريبية');
+            XLSX.writeFile(wb, `Tax_Knowledge_${traineeName.replace(/\s/g, '_')}_${new Date().toISOString().slice(0,10)}.xlsx`);
+            alert('تم تصدير استبيان Excel بنجاح!');
+        }
+        
+        async function exportToPDF(event) {
+            try {
+                var exportBtn = event.target;
+                var originalText = exportBtn.innerHTML;
+                exportBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i> جاري إعداد التقرير...';
+                exportBtn.disabled = true;
+                
+                var pdfContainer = document.getElementById('pdf-export-container');
+                pdfContainer.innerHTML = '';
+                pdfContainer.style.opacity = '1';
+                pdfContainer.style.position = 'absolute';
+                pdfContainer.style.top = '0';
+                pdfContainer.style.left = '0';
+                pdfContainer.style.zIndex = '9999';
+                
+                var traineeName = getFieldValue('fullName', 'غير محدد');
+                var currentDate = new Date().toLocaleDateString('ar-EG');
+                var score = calculateScore();
+                
+                var answersRows = '';
+                questions.forEach(q => {
+                    answersRows += `
+                        <tr>
+                            <td style="text-align:right">${q.text}</td>
+                            <td>${getAnswerText(getAnswerValue(q.id))}</td>
+                        </tr>
+                    `;
+                });
+                
+                var fullHtml = `
+                    <div class="pdf-cover">
+                        <h1>استبيان المعرفة الضريبية</h1>
+                        <div style="background: rgba(255,255,255,0.1); border-radius: 15px; padding: 20px; margin-top: 30px;">
+                            <p><i class="fas fa-user-graduate me-2"></i>المتدرب: ${traineeName}</p>
+                            <p><i class="fas fa-envelope me-2"></i>البريد الإلكتروني: ${getFieldValue('email')}</p>
+                            <p><i class="fas fa-phone me-2"></i>رقم الهاتف: ${getFieldValue('phone')}</p>
+                            <p><i class="fas fa-calendar me-2"></i>تاريخ التقرير: ${currentDate}</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h2 class="pdf-section-title">1. المعلومات الشخصية والمهنية</h2>
+                        <table class="pdf-table"><tbody>
+                            <tr><td style="text-align:right"><strong>الاسم الثلاثي</strong></td><td>${getFieldValue('fullName')}</td></tr>
+                            <tr><td style="text-align:right"><strong>الوضع الوظيفي</strong></td><td>${getFieldValue('employmentStatus')}${getFieldValue('otherJobStatus') ? ' (' + getFieldValue('otherJobStatus') + ')' : ''}</td></tr>
+                            <tr><td style="text-align:right"><strong>سنوات الخبرة الضريبية</strong></td><td>${getFieldValue('taxExperience')}</td></tr>
+                            <tr><td style="text-align:right"><strong>خبرة في تقديم الإقرارات</strong></td><td>${getFieldValue('previousTaxReturns')}</td></tr>
+                        </tbody></table>
+                        
+                        <h2 class="pdf-section-title">2. نتيجة تقييم المعرفة الضريبية</h2>
+                        <table class="pdf-table"><tbody>
+                            <tr><td style="text-align:right"><strong>عدد الأسئلة المجاب عنها</strong></td><td>${score.answeredCount} / 20</td></tr>
+                            <tr><td style="text-align:right"><strong>مجموع النقاط</strong></td><td>${score.totalPoints} / 60</td></tr>
+                            <tr><td style="text-align:right"><strong>نسبة الإنجاز</strong></td><td>${score.percentage.toFixed(1)}%</td></tr>
+                            <tr><td style="text-align:right"><strong>المستوى التقديري</strong></td><td>${score.level}</td></tr>
+                        </tbody></table>
+                        
+                        <h2 class="pdf-section-title">3. تفاصيل الإجابات</h2>
+                        <table class="pdf-table">
+                            <thead><tr><th>السؤال</th><th>الإجابة</th></tr></thead>
+                            <tbody>${answersRows}</tbody>
+                        </table>
+                        
+                        <h2 class="pdf-section-title">4. معلومات إضافية</h2>
+                        <table class="pdf-table"><tbody>
+                            <tr><td style="text-align:right"><strong>مجالات تحتاج للتطوير</strong></td><td>${getFieldValue('developmentNeeds')}</td></tr>
+                            <tr><td style="text-align:right"><strong>التحديات في العمل الضريبي</strong></td><td>${getFieldValue('taxChallenges')}</td></tr>
+                            <tr><td style="text-align:right"><strong>ملاحظات إضافية</strong></td><td>${getFieldValue('additionalNotes')}</td></tr>
+                        </tbody></table>
+                        
+                        <h2 class="pdf-section-title">5. الإقرار والتوقيع</h2>
+                        <table class="pdf-table"><tbody>
+                            <tr><td style="text-align:right"><strong>اسم المتدرب</strong></td><td>${getFieldValue('declarantName')}</td></tr>
+                            <tr><td style="text-align:right"><strong>التاريخ</strong></td><td>${getFieldValue('declarationDate')}</td></tr>
+                            <tr><td style="text-align:right"><strong>حالة الإقرار</strong></td><td>${document.getElementById('declarationCheck').checked ? 'تم الإقرار' : 'لم يتم الإقرار'}</td></tr>
+                        </tbody></table>
+                    </div>
+                    <div style="page-break-before: always; margin-top: 40px;">
+                        <div class="pdf-footer">
+                            <div style="font-size: 20px; font-weight: 700; color: #52b788;">تكاليف - حلول أعمال ذكية</div>
+                            <hr style="width: 150px; margin: 15px auto;">
+                            <p>تم تعبئة هذا الاستبيان لتقييم المعرفة الضريبية الأساسية</p>
+                            <p>تاريخ الإصدار: ${currentDate}</p>
+                            <p style="margin-top: 20px;">توقيع المتدرب: _________________________</p>
+                            <p>جميع الحقوق محفوظة © 2026</p>
+                        </div>
+                    </div>
+                `;
+                
+                var pdfWrapper = document.createElement('div');
+                pdfWrapper.className = 'pdf-wrapper';
+                pdfWrapper.innerHTML = fullHtml;
+                pdfContainer.appendChild(pdfWrapper);
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                
+                var canvas = await html2canvas(pdfContainer, { scale: 2, backgroundColor: '#ffffff', logging: false });
+                var imgData = canvas.toDataURL('image/png');
+                var imgWidth = 210;
+                var pageHeight = 297;
+                var imgHeight = (canvas.height * imgWidth) / canvas.width;
+                var heightLeft = imgHeight;
+                var position = 0;
+                
+                var pdf = new jspdf.jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+                pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight, undefined, 'FAST');
+                heightLeft -= pageHeight;
+                while (heightLeft > 0) {
+                    position = heightLeft - imgHeight;
+                    pdf.addPage();
+                    pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight, undefined, 'FAST');
+                    heightLeft -= pageHeight;
+                }
+                
+                pdf.save(`Tax_Knowledge_${traineeName.replace(/[^\u0600-\u06FFa-zA-Z0-9]/g, '_')}_${new Date().toISOString().slice(0,10)}.pdf`);
+                
+                pdfContainer.innerHTML = '';
+                pdfContainer.style.opacity = '0';
+                pdfContainer.style.position = 'fixed';
+                pdfContainer.style.top = '-99999px';
+                
+                exportBtn.innerHTML = originalText;
+                exportBtn.disabled = false;
+                alert('تم تصدير استبيان PDF بنجاح!');
+            } catch (error) {
+                alert('حدث خطأ: ' + error.message);
+                var exportBtn = event.target;
+                exportBtn.innerHTML = '<i class="fas fa-file-pdf me-2"></i> تصدير التقرير (PDF)';
+                exportBtn.disabled = false;
+            }
+        }
+        
+        window.onload = function() {
+            refreshPreview();
+        };
+    </script>
+</body>
+</html>
